@@ -597,7 +597,9 @@ function help() {
     ['V / C / H','选择 / 关联 / 平移'],['拖动空白处 / 滚轮','平移 / 缩放'],['0 / Esc','适应画布 / 取消选择'],
     ['⌘ 或 Ctrl + Z / ⇧ Z','撤销 / 重做'],['Delete / Backspace','移除所选节点或关联']
   ];
-  modal('操作帮助',rows.map(([a,b])=>`<div class="help-row">${a}<span>${b}</span></div>`).join('')+'<br><p class="desc">自动保存仅限当前浏览器与打开地址。导出 JSON 可备份，或在其他设备导入继续编辑。</p>');
+  const version = $('meta[name="zhitu-version"]')?.content;
+  const title = version ? '操作帮助 · 织图 v' + esc(version) : '操作帮助';
+  modal(title,rows.map(([a,b])=>`<div class="help-row">${a}<span>${b}</span></div>`).join('')+'<br><p class="desc">自动保存仅限当前浏览器与打开地址。导出 JSON 可备份，或在其他设备导入继续编辑。</p>');
 }
 
 function openRoster(id=active) {

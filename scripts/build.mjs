@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFile(new URL(file, root), 'utf8');
+export const { version } = JSON.parse(await read('package.json'));
+if (typeof version !== 'string' || !/^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/.test(version)) {
+  throw Error('package.json 版本号应为 X.Y.Z');
+}
 
 export async function standalone() {
   const [page, css, model, app, license] = await Promise.all(
@@ -21,7 +25,8 @@ export async function standalone() {
   if (/<!--|--!?>/.test(license)) throw Error('许可证包含无法直接嵌入的 HTML 注释标记');
   const notice = '<!-- Zhitu | SPDX-License-Identifier: GPL-3.0-only\n\n' + license + '\n-->\n';
   // Inline scripts have no defer semantics. Run them after the DOM in source order.
-  return page.replace(stylesheet, () => notice + '<style>\n' + css + '\n</style>')
+  return page.replace('<head>', '<head>\n  <meta name="zhitu-version" content="' + version + '">')
+    .replace(stylesheet, () => notice + '<style>\n' + css + '\n</style>')
     .replace(modelScript, '').replace(appScript, '')
     .replace('</body>', () => '<script>\n' + model + '\n</script>\n<script>\n' + app + '\n</script>\n</body>');
 }

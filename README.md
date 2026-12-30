@@ -2,11 +2,11 @@
 
 织图是一款离线双向脑图编辑器。把员工汇报关系和业务层级并排展示，用跨侧连线记录谁负责、谁协作。产线总览按团队汇总参与人员。
 
-[项目介绍](https://sinri.github.io/zhitu/) · [在线编辑](https://sinri.github.io/zhitu/editor/)
+[项目介绍](https://sinri.github.io/zhitu/) · [在线编辑](https://sinri.github.io/zhitu/editor/) · [下载最新发布版](https://github.com/sinri/zhitu/releases/latest) · [更新日志](./CHANGELOG.md)
 
 ## 快速开始
 
-打开[项目首页](https://sinri.github.io/zhitu/)，点击“在线编辑”即可试用。点击“下载离线版”可获取单文件 `zhitu.html`，双击即可使用。
+打开[项目首页](https://sinri.github.io/zhitu/)，点击“在线编辑”即可试用。“下载离线版”提供主分支构建的 `zhitu.html`。如需固定版本，在 [GitHub Releases](https://github.com/sinri/zhitu/releases) 的 Assets 中下载 `zhitu-vX.Y.Z.html`，双击即可使用。在“操作帮助”中可以查看构建版本号。
 
 在线版只在当前浏览器保存图谱，不上传图谱或跨设备同步。同一域名下的其他页面也能访问该域名的浏览器本地存储。涉及内部人员信息时，建议使用离线版。
 
@@ -98,6 +98,23 @@ npm run build
 测试覆盖数据校验、层级编辑、布局、产线人数统计和离线打包。构建将 `index.html`、`style.css`、`model.js`、`app.js` 和 `LICENSE` 合并为 `dist/zhitu.html`，不包含浏览器中保存的人员数据。
 
 `model.js` 负责数据结构、布局和汇总。界面渲染、交互与本地存储位于 `app.js`。修改后可直接刷新源码入口验证，重新构建后单文件版才会更新。
+
+## 版本发布
+
+以 `package.json` 的 `version` 为准，使用 `主版本.次版本.修订版本`。不兼容变更、兼容的新功能、兼容的修复分别使用 `major`、`minor`、`patch`。图谱 JSON 的 `version` 表示数据格式，与应用版本独立。
+
+在干净的 `main` 分支上执行 `npm version patch --no-git-tag-version`（按需替换为 `minor` 或 `major`）。在 [CHANGELOG.md](./CHANGELOG.md) 顶部添加与新版本匹配的二级标题 `## vX.Y.Z` 和说明，然后执行：
+
+```sh
+tag="v$(node -p 'require("./package.json").version')"
+npm test && npm run build:release -- "$tag"
+git add package.json CHANGELOG.md
+git commit -m "发布织图 $tag"
+git tag -a "$tag" -m "织图 $tag"
+git push --atomic origin main "refs/tags/$tag"
+```
+
+[发布工作流](./.github/workflows/release.yml) 仅在推送 `v*` 标签时运行。测试、标签和更新日志校验通过后，工作流会创建对应的 GitHub Release，附上单文件 HTML，在发布说明中列出 SHA-256 校验值。已发布版本如需修正，请递增版本号。
 
 ## GitHub Pages
 
