@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>织图 · 组织与业务</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="4.5" stroke-linecap="round">
+      <path stroke="#405ee6" d="M5 6v24M6 8c11 0 12 20 24 20"/>
+      <path stroke="#0aab93" d="M31 6v24M6 28c11 0 12-20 24-20"/>
+      <path stroke="#405ee6" d="M14 13l8 10"/>
+    </svg>织图
+  </div>
+  <i class="divider"></i>
+  <button id="title" title="修改图名"></button>
+  <span id="saved" role="status">仅本地</span>
+  <div class="spacer"></div>
+  <button data-action="roster" data-icon="team" title="按团队汇总产线人员">产线总览</button>
+  <button data-action="search" title="查找节点 (⌘/Ctrl F)" data-icon="search"></button>
+  <button data-action="help" title="操作帮助 (?)" data-icon="help"></button>
+  <i class="divider"></i>
+  <div class="files">
+    <button data-action="menu" aria-expanded="false" data-icon="folder">文件</button>
+    <div id="menu" class="floating" hidden>
+      <button data-action="new" data-icon="plus">新建空白图</button>
+      <button data-action="import" data-icon="upload">导入 JSON</button>
+      <button data-action="demo" data-icon="map">载入示例</button>
+    </div>
+    <input type="file" accept=".json,application/json" id="file" hidden>
+  </div>
+  <button class="primary" data-action="export" title="导出可编辑的 JSON" data-icon="download">导出</button>
+</header>
+<main>
+  <section id="canvas" aria-label="关系图画布">
+    <div id="view">
+      <div id="world">
+        <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="cards"></div>
+      </div>
+    </div>
+    <div class="toolbar floating">
+      <button data-action="undo" title="撤销 (⌘/Ctrl Z)" data-icon="undo"></button>
+      <button data-action="redo" title="重做 (⌘/Ctrl Shift Z)" data-icon="redo"></button>
+      <i class="divider"></i>
+      <button data-mode="select" title="选择与编辑 (V)" data-icon="cursor">选择</button>
+      <button data-mode="link" title="跨侧连线 (C)" data-icon="link">关联</button>
+      <button data-mode="pan" title="拖动画布 (H)" data-icon="hand"></button>
+      <i class="divider"></i>
+      <button data-action="fold" title="收起分支" data-icon="fold"></button>
+      <button data-action="expand" title="全部展开" data-icon="expand"></button>
+      <i class="divider"></i>
+      <div class="directions" role="group" aria-label="布局方向">
+        <button data-direction="horizontal" data-icon="horizontal" title="左右布局，组织在左，业务在右">左右</button>
+        <button data-direction="vertical" data-icon="vertical" title="上下布局，组织在上，业务在下">上下</button>
+      </div>
+    </div>
+    <div id="hint" hidden></div>
+    <div class="legend floating">
+      <span class="dot org"></span>组织架构<span class="dot biz"></span>业务架构<i class="divider"></i>
+      <span class="sample"></span>负责<span class="sample dash"></span>协作
+    </div>
+    <div class="zoom floating">
+      <button data-action="minus" title="缩小" data-icon="minus"></button>
+      <button data-action="actual" id="percent" title="恢复 100%">100%</button>
+      <button data-action="plus" title="放大" data-icon="plus"></button>
+      <i class="divider"></i>
+      <button data-action="fit" title="适应画布 (0)" data-icon="fit"></button>
+    </div>
+    <div id="tip">双击改名　·　拖到对侧建立关联　·　Tab 添加子节点</div>
+  </section>
+  <aside hidden></aside>
+</main>
+<dialog id="dialog"></dialog>
+<dialog id="roster" aria-labelledby="rosterTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
