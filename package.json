@@ -2,6 +2,7 @@
   "name": "zhitu",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "description": "织图 · 离线编辑组织汇报关系与业务分工的双向脑图",
   "scripts": {
     "test": "node --check app.js && node --test",

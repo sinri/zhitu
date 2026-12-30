@@ -89,6 +89,10 @@ npm test
 npm run build
 ```
 
-测试覆盖数据校验、层级编辑、布局、产线人数统计和离线打包。构建只读取 `index.html`、`style.css`、`model.js`、`app.js`，将它们合并为 `dist/zhitu.html`，不包含浏览器中保存的人员数据。
+测试覆盖数据校验、层级编辑、布局、产线人数统计和离线打包。构建将 `index.html`、`style.css`、`model.js`、`app.js` 和 `LICENSE` 合并为 `dist/zhitu.html`，不包含浏览器中保存的人员数据。
 
 `model.js` 负责数据结构、布局和汇总。界面渲染、交互与本地存储位于 `app.js`。修改后可直接刷新源码入口验证，重新构建后单文件版才会更新。
+
+## 许可证
+
+织图采用 [GNU 通用公共许可证第 3 版](./LICENSE)（`GPL-3.0-only`）。单文件版的 HTML 源码中也包含许可证全文。

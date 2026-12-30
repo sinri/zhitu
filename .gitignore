@@ -4,10 +4,15 @@ node_modules/
 dist/
 coverage/
 *.log
+.env
+.env.*
 
 # Local personnel data and backups
 data/
 backups/
+*.csv
+*.xls
+*.xlsx
 *.json
 !package.json
 !package-lock.json
