@@ -6,7 +6,8 @@
   "description": "织图 · 离线编辑组织汇报关系与业务分工的双向脑图",
   "scripts": {
     "test": "node --check app.js && node --test",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/pages.mjs"
   },
   "engines": {
     "node": ">=18"

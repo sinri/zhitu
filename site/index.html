@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>织图 Zhitu · 团队分工双向脑图</title>
+  <meta name="description" content="把组织架构和业务层级画在同一张图上，查看负责人、协作关系和产线人员。可在线编辑，也可下载单文件离线使用。">
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 2q4 1 4 6"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="module" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><rect x="2" y="9" width="7" height="6" rx="1.5"/><rect x="15" y="3" width="7" height="6" rx="1.5"/><rect x="15" y="15" width="7" height="6" rx="1.5"/><path d="M9 12h3m3-6h-3v12h3"/></symbol>
+  </svg>
+  <header class="wrap">
+    <div class="brand"><img src="./logo.svg" width="36" height="36" alt="">织图 <span>Zhitu</span></div>
+    <nav aria-label="项目导航">
+      <a href="#guide">使用指南</a>
+      <a href="https://github.com/sinri/zhitu">GitHub
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>一张图，看清<span>团队分工<svg aria-hidden="true" viewBox="0 0 250 16" preserveAspectRatio="none"><path fill="currentColor" stroke="none" d="M1 13Q100 -8 240 7Q258 12 242 13Q136 4 7 16Z"/></svg></span></h1>
+      <p>用双向脑图连接组织与业务，理清每条产线的负责人和协作伙伴。</p>
+      <div class="actions">
+        <a class="primary" href="./editor/">在线编辑 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="./zhitu.html" download="zhitu.html"><svg aria-hidden="true"><use href="#download"/></svg>下载离线版</a>
+      </div>
+      <small>无需注册 · 图谱仅保存在当前浏览器</small>
+    </section>
+    <figure aria-labelledby="demo-title">
+      <div class="bar">
+        <h2 id="demo-title"><svg aria-hidden="true"><use href="#map"/></svg>研发团队分工图 <span>示例</span></h2>
+        <div class="filters" role="group" aria-label="筛选示例中的关联" hidden>
+          <button aria-pressed="true">全部</button>
+          <button aria-pressed="false">负责</button>
+          <button aria-pressed="false">协作</button>
+        </div>
+      </div>
+      <div class="canvas">
+        <div class="diagram">
+          <div class="tree org">
+            <div class="root"><svg aria-hidden="true"><use href="#people"/></svg>研发团队</div>
+            <div class="branch">交易组</div><div class="branch">履约组</div>
+            <div class="leaf"><b>许</b>许乐</div><div class="leaf"><b>周</b>周远</div>
+            <div class="leaf"><b>陈</b>陈宇</div><div class="leaf"><b>陆</b>陆可</div>
+          </div>
+          <svg class="links" viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true">
+            <g class="assist"><path d="M0 50C106 50 94 150 200 150M0 150C106 150 94 250 200 250M0 350C106 350 94 250 200 250"/></g>
+            <g class="lead"><path d="M0 50H200M0 150H200M0 250H200M0 350H200"/></g>
+          </svg>
+          <div class="tree biz">
+            <div class="root"><svg aria-hidden="true"><use href="#layers"/></svg>产品中心</div>
+            <div class="branch">交易产线</div><div class="branch">履约产线</div>
+            <div class="leaf"><svg aria-hidden="true"><use href="#module"/></svg>订单管理</div>
+            <div class="leaf"><svg aria-hidden="true"><use href="#module"/></svg>支付结算</div>
+            <div class="leaf"><svg aria-hidden="true"><use href="#module"/></svg>仓储管理</div>
+            <div class="leaf"><svg aria-hidden="true"><use href="#module"/></svg>物流配送</div>
+          </div>
+        </div>
+      </div>
+      <figcaption aria-live="polite">
+        <span class="lead">负责</span><span class="assist">协作</span>
+        <span id="summary">4 人参与，4 条负责关系，3 条协作关系</span>
+      </figcaption>
+    </figure>
+    <section id="guide">
+      <h2>从一份名单开始</h2>
+      <ol>
+        <li><h3>搭好两侧层级</h3><p>在「文件」中新建空白图。选中根节点，点「批量添加」粘贴名单或业务清单，每行一个节点，用缩进表示上下级。</p></li>
+        <li><h3>连起人员和业务</h3><p>把员工拖到对应业务上，点击连线标记「负责」或「协作」。切换左右或上下布局，折叠分支查看汇总。</p></li>
+        <li><h3>查看产线分工</h3><p>点「产线总览」，按团队查看参与人员和去重人数。选择员工，查看具体分工和备注。</p></li>
+      </ol>
+      <details>
+        <summary>在线编辑的数据保存在哪里？</summary>
+        <p>织图只在当前浏览器自动保存一张图，不会将图谱上传到服务器。清除站点数据或更换设备前，请先导出 JSON。在线版与同域名下的其他站点共享浏览器存储空间，涉及真实人员资料时建议使用离线版。</p>
+      </details>
+      <details>
+        <summary>如何离线使用或迁移已有的图？</summary>
+        <p>下载单文件 <a href="./zhitu.html" download="zhitu.html">zhitu.html</a>，双击即可离线编辑。在线版和离线版不会自动同步，请在原页面点「导出」，再在新页面选择「文件 → 导入 JSON」。备份中包含明文姓名和备注，请妥善保管。</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/sinri/zhitu/blob/main/LICENSE">织图 · GPLv3</a>
+    <a href="https://github.com/sinri/zhitu#readme">完整文档</a>
+    <a href="./editor/">在线编辑 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

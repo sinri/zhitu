@@ -1,0 +1,152 @@
+:root {
+  font: 100%/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #182440;
+  --blue: #3755d8;
+  --green: #067d72;
+  --muted: #54627d;
+  --border: #dce3ef;
+  --wire: #8563cd;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, ol { margin: 0 }
+body { background: linear-gradient(#fff, #f3f7ff 37rem, white 66rem) }
+.wrap { width: min(1120px, 92%); margin-inline: auto }
+a { text-decoration: none; color: inherit }
+a, button, summary { cursor: pointer }
+:focus-visible { outline: 3px solid #6741cf; outline-offset: 3px }
+a:hover, summary:hover { color: var(--blue) }
+a:active, button:active, summary:active { opacity: .75 }
+svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.symbols { position: absolute; width: 0; height: 0 }
+header, nav, .brand, a, .actions, .bar, .bar h2, figcaption, figcaption span, footer {
+  display: flex; align-items: center; gap: .6rem;
+}
+header, .bar { justify-content: space-between }
+header { padding-block: 1.15rem }
+.brand { font-weight: 750; font-size: 1.45rem; letter-spacing: .04em }
+.brand span { font-size: 1.1rem; letter-spacing: 0; color: var(--muted); font-weight: 500 }
+nav, footer { gap: 2rem; font-size: .95rem; color: #394763; font-weight: 550 }
+nav a, footer a { min-height: 44px; gap: .3em }
+nav svg { width: 1em }
+.hero { text-align: center; padding: clamp(2rem,4vw,4rem) 0 2.5rem }
+h1 { font-size: clamp(2rem,5vw,4rem); line-height: 1.25; letter-spacing: -.035em; font-weight: 800; text-wrap: balance }
+h1 span { color: var(--blue); position: relative; display: inline-block }
+h1 svg { position: absolute; width: 100%; height: .25em; left: 0; bottom: -.14em; color: #55d6ba }
+.hero p { margin: 1.5rem auto 1.6rem; font-size: 1.13rem; color: var(--muted); text-wrap: balance }
+.actions { justify-content: center; gap: .9rem; flex-wrap: wrap }
+.actions a {
+  justify-content: center; min-width: 10rem; min-height: 52px; padding: .65rem 1.25rem;
+  border: 1px solid #ced7e8; background: white; font-weight: 600; border-radius: 12px;
+}
+.actions a:hover { border-color: var(--blue) }
+.actions .primary { color: white; background: var(--blue); border-color: transparent; box-shadow: 0 5px 14px #3453da24 }
+.actions .primary:hover { background: #233fbf }
+small { display: block; margin-top: .85rem; color: var(--muted) }
+figure { border: 1px solid var(--border); border-radius: 20px; background: white; overflow: hidden; box-shadow: 0 16px 50px #233b7510, 0 3px 6px #233b7506 }
+.bar { padding: .7rem 1.55rem; border-bottom: 1px solid var(--border); flex-wrap: wrap }
+.bar h2 { font-size: 1rem }
+.bar h2 svg { color: var(--blue) }
+.bar h2 span { font-size: .75rem; color: var(--muted); font-weight: 500; padding: .08rem .44rem; background: #f0f3f9; border-radius: 5px }
+.filters { display: flex; gap: 2px; position: relative; isolation: isolate }
+.filters[hidden] { display: none }
+.filters::before { content: ""; position: absolute; inset: 4px 0; background: #eff2f8; z-index: -1; border-radius: 10px }
+button { font: inherit; font-size: .875rem; border: 0; min-height: 46px; padding: 0 1rem; background: none; color: var(--muted); position: relative }
+button:hover, button[aria-pressed=true] { color: var(--blue) }
+button[aria-pressed=true] { font-weight: 600 }
+button[aria-pressed=true]::before {
+  content: ""; position: absolute; inset: 7px 3px; background: white;
+  border-radius: 7px; box-shadow: 0 1px 4px #1b327321; z-index: -1;
+}
+.canvas { background: radial-gradient(#dbe2ef .85px,transparent 1px) center/19px 19px, #fafcff; padding: 1.8rem 5% 1.1rem }
+.diagram { display: grid; grid-template-columns: 40% 20% 40%; height: 19rem }
+.tree {
+  --color: var(--blue); --stroke: #a1b5ff; --tint: #eef2ff;
+  display: grid; grid-template-columns: 29% 25% 29%; justify-content: space-between;
+  grid-auto-flow: column; grid-template-rows: repeat(4, 1fr); align-items: center;
+}
+.biz { --color: var(--green); --stroke: #7dcfbe; --tint: #e7faf5; direction: rtl }
+.tree > div {
+  display: flex; align-items: center; justify-content: center; gap: .45em; direction: ltr;
+  color: var(--color); background: var(--tint); border: 1px solid var(--stroke);
+  border-radius: 11px; min-height: 2.85em; font-weight: 600; font-size: clamp(.875rem,1.25vw,1rem);
+  position: relative; box-shadow: 0 2px 4px #26398209;
+}
+.tree .root { grid-area: 1 / 1 / 5; background: var(--color); color: white; border-color: var(--color); min-height: 3.15em }
+.branch { grid-column: 2; grid-row: span 2 }
+.tree .leaf { grid-column: 3; background: white; color: #243350; font-weight: 550 }
+.leaf svg { color: var(--green) }
+.leaf b { font-weight: 600; font-size: .8em; background: #dce6ff; color: #3755b8; width: 2em; line-height: 2; border-radius: 50%; text-align: center }
+.leaf:nth-child(5) b { background: #ffe9d5; color: #a85513 }
+.leaf:nth-child(6) b { background: #ede4ff; color: #7640c0 }
+.leaf:nth-child(7) b { background: #d2f4f0; color: #08716b }
+/* Each pair shares a vertical connector centered between adjacent columns. */
+.tree > :not(.root)::before, .tree > :not(.leaf)::after {
+  content: ""; position: absolute; right: 100%; top: 50%; width: 17.5%;
+  height: 4.75rem; border: 0 solid var(--stroke); border-width: 2px 0 0 2px; border-top-left-radius: 12px;
+}
+.tree .leaf::before { height: 2.375rem; width: 15.2% }
+.tree > :nth-child(odd)::before { transform: scaleY(-1); transform-origin: top }
+.tree > :not(.leaf)::after { right: auto; left: 100%; width: 16%; height: 0; border-width: 2px 0 0 }
+.tree > .branch::after { width: 18% }
+.biz > div::before, .biz > div::after { scale: -1 1 }
+.biz > :not(.root)::before { right: auto; left: 100% }
+.biz > :not(.leaf)::after { left: auto; right: 100% }
+.links { width: 100%; height: 100%; stroke: var(--wire); stroke-width: 2.25; stroke-linecap: butt }
+.links path { vector-effect: non-scaling-stroke }
+.links .assist { stroke-dasharray: 6 5 }
+figure[data-filter="负责"] .assist, figure[data-filter="协作"] .lead { opacity: .12 }
+figcaption { gap: 1.5rem; justify-content: center; color: var(--muted); font-size: .84rem; padding: .9rem; flex-wrap: wrap; border-top: 1px solid var(--border) }
+figcaption .lead::before, figcaption .assist::before { content: ""; width: 28px; border-top: 2px solid var(--wire) }
+figcaption .assist::before { border-top-style: dashed }
+#summary { border-left: 1px solid #cbd4e5; padding-left: 1.5rem }
+#guide { max-width: 980px; margin: 4.5rem auto; scroll-margin: 2rem }
+#guide h2 { font-size: 2rem; letter-spacing: -.03em }
+ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 3rem; list-style: none; padding: 2rem 0 2.75rem }
+li { counter-increment: steps }
+h3::before { content: "0" counter(steps); font: 600 .9rem monospace; margin-right: .65rem; color: var(--blue) }
+#guide p { margin-top: .65rem; color: var(--muted); line-height: 1.9 }
+details { border-top: 1px solid var(--border); padding: .5rem 0 }
+details p { padding: 0 1rem 1rem 0 }
+details a { display: inline; color: var(--blue); text-decoration: underline }
+summary { padding-block: .75rem; font-weight: 600 }
+footer { border-top: 1px solid var(--border); padding: 1.2rem 0; flex-wrap: wrap }
+footer a:last-child { margin-left: auto; color: var(--blue) }
+@media (prefers-reduced-motion:no-preference) {
+  a, button, .lead, .assist { transition: color .16s, background-color .16s, opacity .16s }
+}
+@media (max-width: 980px) {
+  .tree .root { display: none }
+  .tree { grid-template-columns: 40% 46% }
+  .tree .branch { grid-column: 1 }
+  .tree .branch::before { display: none }
+  .tree .leaf { grid-column: 2 }
+  ol { gap: 1.5rem }
+}
+@media (max-width: 720px) {
+  header { padding-block: .75rem }
+  .brand, nav, footer { gap: .9rem }
+  .brand { font-size: 1.25rem; gap: .45rem }
+  .brand span { display: none }
+  .hero { padding-block: 2rem }
+  .hero p { font-size: 1rem; margin-block: 1.2rem; max-width: 24em }
+  .actions { gap: .6rem }
+  .actions a { min-width: 0; padding-inline: 1rem }
+  .bar { justify-content: center; gap: 0; padding: .8rem .4rem .35rem }
+  .bar h2 { font-size: .94rem }
+  .canvas { padding: 1rem 4% }
+  .diagram { height: 16rem; grid-template-columns: 35% 30% 35% }
+  .tree { grid-template-columns: 100% }
+  .tree .branch { display: none }
+  .tree .leaf { grid-column: 1; gap: .3em }
+  .tree .leaf::before { display: none }
+  figcaption { gap: .4rem 1rem; font-size: .8rem }
+  #summary { width: 100%; justify-content: center; border: none; padding: 0 }
+  #guide { margin: 3rem .5rem }
+  #guide h2 { font-size: 1.6rem }
+  ol { grid-template-columns: 1fr }
+  footer { font-size: .85rem }
+}
+@media (max-width: 365px) {
+  .leaf svg, .leaf b { display: none }
+  h1 { font-size: 8.7vw }
+}

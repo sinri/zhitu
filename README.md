@@ -2,7 +2,13 @@
 
 织图是一款离线双向脑图编辑器。把员工汇报关系和业务层级并排展示，用跨侧连线记录谁负责、谁协作。产线总览按团队汇总参与人员。
 
+[项目介绍](https://sinri.github.io/zhitu/) · [在线编辑](https://sinri.github.io/zhitu/editor/)
+
 ## 快速开始
+
+打开[项目首页](https://sinri.github.io/zhitu/)，点击“在线编辑”即可试用。点击“下载离线版”可获取单文件 `zhitu.html`，双击即可使用。
+
+在线版只在当前浏览器保存图谱，不上传图谱或跨设备同步。同一域名下的其他页面也能访问该域名的浏览器本地存储。涉及内部人员信息时，建议使用离线版。
 
 用浏览器打开本目录的 [index.html](./index.html) 即可编辑。无需安装依赖或连接网络。页面会读取同目录的 `style.css`、`model.js` 和 `app.js`，移动时请保留这些文件。
 
@@ -92,6 +98,12 @@ npm run build
 测试覆盖数据校验、层级编辑、布局、产线人数统计和离线打包。构建将 `index.html`、`style.css`、`model.js`、`app.js` 和 `LICENSE` 合并为 `dist/zhitu.html`，不包含浏览器中保存的人员数据。
 
 `model.js` 负责数据结构、布局和汇总。界面渲染、交互与本地存储位于 `app.js`。修改后可直接刷新源码入口验证，重新构建后单文件版才会更新。
+
+## GitHub Pages
+
+运行 `npm run build:pages` 生成 `dist/pages/`。首页来自 `site/`，在线编辑器位于 `editor/`，离线下载文件为 `zhitu.html`。两者共用同一套编辑器源码。可在本地运行 `python3 -m http.server 8080 --directory dist/pages`，访问 `http://localhost:8080/` 预览。
+
+仓库的 Pages 发布源设为 GitHub Actions。每次推送到 `main` 时，[发布工作流](./.github/workflows/pages.yml) 会运行测试、构建并部署 `dist/pages/`。
 
 ## 许可证
 

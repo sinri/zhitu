@@ -44,7 +44,7 @@ function nodeLabel(name,vertical) {
     i%2 ? `<span class="punct">${esc(part)}</span>` : esc(part)
   ).join('');
 }
-const key = 'team-map.v1';
+const key = document.documentElement.dataset.storageKey || 'team-map.v1';
 const directionKey = key+'.direction';
 let direction = 'horizontal';
 try {
